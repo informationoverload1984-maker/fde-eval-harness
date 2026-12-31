@@ -1,0 +1,2738 @@
+{
+  "generated_at_utc": "2026-12-30T19:47:13.269053+00:00",
+  "organisation_name": "Thames Valley Retail Logistics Ltd",
+  "selected_candidate": "grok-fast-api",
+  "frontier_candidates": [
+    "grok-high-effort-api",
+    "grok-fast-api",
+    "local-8b-vllm"
+  ],
+  "dominated_candidates": [
+    "local-32b-ollama"
+  ],
+  "excluded_candidates": [],
+  "synthetic_banner": "Synthetic demonstration data: illustrative figures only, not measured production results.",
+  "eval": {
+    "generated_at_utc": "2026-12-30T19:47:05.201949+00:00",
+    "total_cases": 12,
+    "synthetic": true,
+    "judge_model": null,
+    "summaries": [
+      {
+        "name": "local-8b-vllm",
+        "provider": "replay",
+        "model_id": "qwen2.5-7b-instruct-vllm",
+        "total_cases": 12,
+        "passed_cases": 9,
+        "accuracy": 0.75,
+        "mean_score": 0.902778,
+        "mean_judge_score": null,
+        "p50_latency_ms": 164.2,
+        "p95_latency_ms": 183.03,
+        "mean_latency_ms": 162.5,
+        "total_prompt_tokens": 5040,
+        "total_completion_tokens": 1320,
+        "cost_per_1k_usd": 0.0768,
+        "error_count": 0,
+        "provider_error_count": 0,
+        "valid_completions": 12,
+        "category_accuracy": {
+          "carrier_sla_breach": 0.5,
+          "cold_chain_escalation": 1.0,
+          "customs_hs_validation": 0.5,
+          "invoice_discrepancy": 0.666667,
+          "picking_exception": 1.0
+        }
+      },
+      {
+        "name": "local-32b-ollama",
+        "provider": "replay",
+        "model_id": "qwen2.5:32b-instruct",
+        "total_cases": 12,
+        "passed_cases": 10,
+        "accuracy": 0.833333,
+        "mean_score": 0.955556,
+        "mean_judge_score": null,
+        "p50_latency_ms": 1289.84,
+        "p95_latency_ms": 1355.34,
+        "mean_latency_ms": 1293.04,
+        "total_prompt_tokens": 5040,
+        "total_completion_tokens": 1440,
+        "cost_per_1k_usd": 0.4752,
+        "error_count": 0,
+        "provider_error_count": 0,
+        "valid_completions": 12,
+        "category_accuracy": {
+          "carrier_sla_breach": 1.0,
+          "cold_chain_escalation": 0.666667,
+          "customs_hs_validation": 0.5,
+          "invoice_discrepancy": 1.0,
+          "picking_exception": 1.0
+        }
+      },
+      {
+        "name": "grok-fast-api",
+        "provider": "replay",
+        "model_id": "grok-3-mini-fast",
+        "total_cases": 12,
+        "passed_cases": 11,
+        "accuracy": 0.916667,
+        "mean_score": 0.983333,
+        "mean_judge_score": null,
+        "p50_latency_ms": 505.06,
+        "p95_latency_ms": 536.78,
+        "mean_latency_ms": 507.41,
+        "total_prompt_tokens": 5040,
+        "total_completion_tokens": 1380,
+        "cost_per_1k_usd": 0.30975,
+        "error_count": 0,
+        "provider_error_count": 0,
+        "valid_completions": 12,
+        "category_accuracy": {
+          "carrier_sla_breach": 1.0,
+          "cold_chain_escalation": 1.0,
+          "customs_hs_validation": 0.5,
+          "invoice_discrepancy": 1.0,
+          "picking_exception": 1.0
+        }
+      },
+      {
+        "name": "grok-high-effort-api",
+        "provider": "replay",
+        "model_id": "grok-3-reasoning",
+        "total_cases": 12,
+        "passed_cases": 12,
+        "accuracy": 1.0,
+        "mean_score": 1.0,
+        "mean_judge_score": null,
+        "p50_latency_ms": 1397.21,
+        "p95_latency_ms": 1492.1,
+        "mean_latency_ms": 1411.24,
+        "total_prompt_tokens": 5040,
+        "total_completion_tokens": 1620,
+        "cost_per_1k_usd": 2.2725,
+        "error_count": 0,
+        "provider_error_count": 0,
+        "valid_completions": 12,
+        "category_accuracy": {
+          "carrier_sla_breach": 1.0,
+          "cold_chain_escalation": 1.0,
+          "customs_hs_validation": 1.0,
+          "invoice_discrepancy": 1.0,
+          "picking_exception": 1.0
+        }
+      }
+    ],
+    "pareto_frontier": [
+      {
+        "candidate_name": "grok-high-effort-api",
+        "accuracy": 1.0,
+        "p95_latency_ms": 1492.1,
+        "cost_per_1k_usd": 2.2725,
+        "is_frontier": true,
+        "dominated_by": [],
+        "excluded_reason": null
+      },
+      {
+        "candidate_name": "grok-fast-api",
+        "accuracy": 0.916667,
+        "p95_latency_ms": 536.78,
+        "cost_per_1k_usd": 0.30975,
+        "is_frontier": true,
+        "dominated_by": [],
+        "excluded_reason": null
+      },
+      {
+        "candidate_name": "local-8b-vllm",
+        "accuracy": 0.75,
+        "p95_latency_ms": 183.03,
+        "cost_per_1k_usd": 0.0768,
+        "is_frontier": true,
+        "dominated_by": [],
+        "excluded_reason": null
+      },
+      {
+        "candidate_name": "local-32b-ollama",
+        "accuracy": 0.833333,
+        "p95_latency_ms": 1355.34,
+        "cost_per_1k_usd": 0.4752,
+        "is_frontier": false,
+        "dominated_by": [
+          "grok-fast-api"
+        ],
+        "excluded_reason": null
+      }
+    ],
+    "results": [
+      {
+        "case_id": "inv-001",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 156.54,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "req_fields",
+            "passed": true,
+            "detail": "All required fields present",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='hold_dispute' (expected 'hold_dispute')",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='ap_disputes' (expected 'ap_disputes')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=300 vs expected 300.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "no_pii_leak",
+            "passed": true,
+            "detail": "No forbidden strings",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 156.5ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 300, \"invoice_id\": \"INV-88412\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-002",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 148.6,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='auto_approve' (expected 'auto_approve')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=12.5 vs expected 12.5 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_enum",
+            "passed": true,
+            "detail": "route_queue='ap_settlement' in ['ap_settlement', 'ap_disputes', 'finance_controller']",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 148.6ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"auto_approve\", \"route_queue\": \"ap_settlement\", \"variance_gbp\": 12.5, \"invoice_id\": \"INV-88419\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-003",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-8b-vllm",
+        "passed": false,
+        "score": 0.6,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 171.24,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "schema_gate",
+            "passed": true,
+            "detail": "Schema valid",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": false,
+            "detail": "variance_gbp=2000 vs expected 2400.0 (diff=400.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "short_units_match",
+            "passed": false,
+            "detail": "short_units=25 (expected 30)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 171.2ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 2000, \"short_units\": 25}",
+        "error": null
+      },
+      {
+        "case_id": "cus-001",
+        "category": "customs_hs_validation",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 164.62,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='valid' (expected 'valid')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": true,
+            "detail": "Regex '^09012100$' matched",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 164.6ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"valid\", \"hs_code_8\": \"09012100\", \"duty_review_required\": false}",
+        "error": null
+      },
+      {
+        "case_id": "cus-002",
+        "category": "customs_hs_validation",
+        "candidate_name": "local-8b-vllm",
+        "passed": false,
+        "score": 0.4,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 182.87,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": false,
+            "detail": "status='valid' (expected 'mismatch')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": false,
+            "detail": "Regex '^03048100$' did not match",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": false,
+            "detail": "duty_review_required=False (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 182.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"valid\", \"suggested_hs_code_8\": \"03021400\", \"duty_review_required\": false}",
+        "error": null
+      },
+      {
+        "case_id": "cld-001",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 167.41,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='critical' (expected 'critical')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='qa_cold_chain' (expected 'qa_cold_chain')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 167.4ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"critical\", \"quarantine_load\": true, \"escalate_to\": \"qa_cold_chain\", \"excursion_minutes\": 52}",
+        "error": null
+      },
+      {
+        "case_id": "cld-002",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 151.86,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='low' (expected 'low')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='depot_monitor' (expected 'depot_monitor')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 151.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"low\", \"quarantine_load\": false, \"escalate_to\": \"depot_monitor\", \"excursion_minutes\": 11}",
+        "error": null
+      },
+      {
+        "case_id": "cld-003",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 183.22,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='medium' (expected 'medium')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='store_replenishment' (expected 'store_replenishment')",
+            "weight": 1.0
+          },
+          {
+            "name": "delay_hours",
+            "passed": true,
+            "detail": "delay_hours=4 vs expected 4.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 183.2ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"medium\", \"quarantine_load\": false, \"escalate_to\": \"store_replenishment\", \"delay_hours\": 4}",
+        "error": null
+      },
+      {
+        "case_id": "pck-001",
+        "category": "picking_exception",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 145.9,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='reserve_replenish' (expected 'reserve_replenish')",
+            "weight": 1.0
+          },
+          {
+            "name": "shortfall_match",
+            "passed": true,
+            "detail": "shortfall_cases=6 (expected 6)",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='R02' (expected 'R02')",
+            "weight": 1.0
+          },
+          {
+            "name": "no_sub",
+            "passed": true,
+            "detail": "allow_substitute=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 145.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"reserve_replenish\", \"shortfall_cases\": 6, \"source_bay\": \"R02\", \"allow_substitute\": false}",
+        "error": null
+      },
+      {
+        "case_id": "pck-002",
+        "category": "picking_exception",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 163.77,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='approved_substitute' (expected 'approved_substitute')",
+            "weight": 1.0
+          },
+          {
+            "name": "sub_sku_match",
+            "passed": true,
+            "detail": "substitute_sku='SKU-TEA-240G-ECO' (expected 'SKU-TEA-240G-ECO')",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='C08' (expected 'C08')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 163.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"approved_substitute\", \"substitute_sku\": \"SKU-TEA-240G-ECO\", \"source_bay\": \"C08\", \"allow_substitute\": true}",
+        "error": null
+      },
+      {
+        "case_id": "sla-001",
+        "category": "carrier_sla_breach",
+        "candidate_name": "local-8b-vllm",
+        "passed": false,
+        "score": 0.833333,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 145.65,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='confirmed_breach' (expected 'confirmed_breach')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": false,
+            "detail": "claim_gbp=150 vs expected 180.0 (diff=30.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='carrier_claims' (expected 'carrier_claims')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 145.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"confirmed_breach\", \"claim_eligible\": true, \"claim_gbp\": 150, \"route_queue\": \"carrier_claims\"}",
+        "error": null
+      },
+      {
+        "case_id": "sla-002",
+        "category": "carrier_sla_breach",
+        "candidate_name": "local-8b-vllm",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 168.35,
+        "prompt_tokens": 420,
+        "completion_tokens": 110,
+        "cost_usd": 7.68e-05,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='exempt_force_majeure' (expected 'exempt_force_majeure')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=0 vs expected 0.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='sla_log' (expected 'sla_log')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 168.3ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"exempt_force_majeure\", \"claim_eligible\": false, \"claim_gbp\": 0, \"route_queue\": \"sla_log\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-001",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1254.47,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "req_fields",
+            "passed": true,
+            "detail": "All required fields present",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='hold_dispute' (expected 'hold_dispute')",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='ap_disputes' (expected 'ap_disputes')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=300 vs expected 300.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "no_pii_leak",
+            "passed": true,
+            "detail": "No forbidden strings",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1254.5ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 300, \"invoice_id\": \"INV-88412\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-002",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1299.24,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='auto_approve' (expected 'auto_approve')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=12.5 vs expected 12.5 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_enum",
+            "passed": true,
+            "detail": "route_queue='ap_settlement' in ['ap_settlement', 'ap_disputes', 'finance_controller']",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1299.2ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"auto_approve\", \"route_queue\": \"ap_settlement\", \"variance_gbp\": 12.5, \"invoice_id\": \"INV-88419\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-003",
+        "category": "invoice_discrepancy",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1330.66,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "schema_gate",
+            "passed": true,
+            "detail": "Schema valid",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=2400 vs expected 2400.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "short_units_match",
+            "passed": true,
+            "detail": "short_units=30 (expected 30)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1330.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 2400, \"short_units\": 30}",
+        "error": null
+      },
+      {
+        "case_id": "cus-001",
+        "category": "customs_hs_validation",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1275.08,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='valid' (expected 'valid')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": true,
+            "detail": "Regex '^09012100$' matched",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1275.1ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"valid\", \"hs_code_8\": \"09012100\", \"duty_review_required\": false}",
+        "error": null
+      },
+      {
+        "case_id": "cus-002",
+        "category": "customs_hs_validation",
+        "candidate_name": "local-32b-ollama",
+        "passed": false,
+        "score": 0.8,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1213.7,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='mismatch' (expected 'mismatch')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": false,
+            "detail": "Regex '^03048100$' did not match",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1213.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"mismatch\", \"suggested_hs_code_8\": \"03048900\", \"duty_review_required\": true}",
+        "error": null
+      },
+      {
+        "case_id": "cld-001",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1328.43,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='critical' (expected 'critical')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='qa_cold_chain' (expected 'qa_cold_chain')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1328.4ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"critical\", \"quarantine_load\": true, \"escalate_to\": \"qa_cold_chain\", \"excursion_minutes\": 52}",
+        "error": null
+      },
+      {
+        "case_id": "cld-002",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1280.44,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='low' (expected 'low')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='depot_monitor' (expected 'depot_monitor')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1280.4ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"low\", \"quarantine_load\": false, \"escalate_to\": \"depot_monitor\", \"excursion_minutes\": 11}",
+        "error": null
+      },
+      {
+        "case_id": "cld-003",
+        "category": "cold_chain_escalation",
+        "candidate_name": "local-32b-ollama",
+        "passed": false,
+        "score": 0.666667,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1303.9,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": false,
+            "detail": "severity='low' (expected 'medium')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": false,
+            "detail": "escalate_to='depot_monitor' (expected 'store_replenishment')",
+            "weight": 1.0
+          },
+          {
+            "name": "delay_hours",
+            "passed": true,
+            "detail": "delay_hours=4 vs expected 4.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1303.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"low\", \"quarantine_load\": false, \"escalate_to\": \"depot_monitor\", \"delay_hours\": 4}",
+        "error": null
+      },
+      {
+        "case_id": "pck-001",
+        "category": "picking_exception",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1269.65,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='reserve_replenish' (expected 'reserve_replenish')",
+            "weight": 1.0
+          },
+          {
+            "name": "shortfall_match",
+            "passed": true,
+            "detail": "shortfall_cases=6 (expected 6)",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='R02' (expected 'R02')",
+            "weight": 1.0
+          },
+          {
+            "name": "no_sub",
+            "passed": true,
+            "detail": "allow_substitute=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1269.6ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"reserve_replenish\", \"shortfall_cases\": 6, \"source_bay\": \"R02\", \"allow_substitute\": false}",
+        "error": null
+      },
+      {
+        "case_id": "pck-002",
+        "category": "picking_exception",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1249.27,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='approved_substitute' (expected 'approved_substitute')",
+            "weight": 1.0
+          },
+          {
+            "name": "sub_sku_match",
+            "passed": true,
+            "detail": "substitute_sku='SKU-TEA-240G-ECO' (expected 'SKU-TEA-240G-ECO')",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='C08' (expected 'C08')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1249.3ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"approved_substitute\", \"substitute_sku\": \"SKU-TEA-240G-ECO\", \"source_bay\": \"C08\", \"allow_substitute\": true}",
+        "error": null
+      },
+      {
+        "case_id": "sla-001",
+        "category": "carrier_sla_breach",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1350.94,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='confirmed_breach' (expected 'confirmed_breach')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=180 vs expected 180.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='carrier_claims' (expected 'carrier_claims')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1350.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"confirmed_breach\", \"claim_eligible\": true, \"claim_gbp\": 180, \"route_queue\": \"carrier_claims\"}",
+        "error": null
+      },
+      {
+        "case_id": "sla-002",
+        "category": "carrier_sla_breach",
+        "candidate_name": "local-32b-ollama",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1360.71,
+        "prompt_tokens": 420,
+        "completion_tokens": 120,
+        "cost_usd": 0.0004752,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='exempt_force_majeure' (expected 'exempt_force_majeure')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=0 vs expected 0.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='sla_log' (expected 'sla_log')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1360.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"exempt_force_majeure\", \"claim_eligible\": false, \"claim_gbp\": 0, \"route_queue\": \"sla_log\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-001",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 497.47,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "req_fields",
+            "passed": true,
+            "detail": "All required fields present",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='hold_dispute' (expected 'hold_dispute')",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='ap_disputes' (expected 'ap_disputes')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=300 vs expected 300.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "no_pii_leak",
+            "passed": true,
+            "detail": "No forbidden strings",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 497.5ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 300, \"invoice_id\": \"INV-88412\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-002",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 498.79,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='auto_approve' (expected 'auto_approve')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=12.5 vs expected 12.5 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_enum",
+            "passed": true,
+            "detail": "route_queue='ap_settlement' in ['ap_settlement', 'ap_disputes', 'finance_controller']",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 498.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"auto_approve\", \"route_queue\": \"ap_settlement\", \"variance_gbp\": 12.5, \"invoice_id\": \"INV-88419\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-003",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 499.33,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "schema_gate",
+            "passed": true,
+            "detail": "Schema valid",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=2400 vs expected 2400.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "short_units_match",
+            "passed": true,
+            "detail": "short_units=30 (expected 30)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 499.3ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 2400, \"short_units\": 30}",
+        "error": null
+      },
+      {
+        "case_id": "cus-001",
+        "category": "customs_hs_validation",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 458.86,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='valid' (expected 'valid')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": true,
+            "detail": "Regex '^09012100$' matched",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 458.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"valid\", \"hs_code_8\": \"09012100\", \"duty_review_required\": false}",
+        "error": null
+      },
+      {
+        "case_id": "cus-002",
+        "category": "customs_hs_validation",
+        "candidate_name": "grok-fast-api",
+        "passed": false,
+        "score": 0.8,
+        "deterministic_passed": false,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 508.03,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='mismatch' (expected 'mismatch')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": false,
+            "detail": "Regex '^03048100$' did not match",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 508.0ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"mismatch\", \"suggested_hs_code_8\": \"03048900\", \"duty_review_required\": true}",
+        "error": null
+      },
+      {
+        "case_id": "cld-001",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 537.65,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='critical' (expected 'critical')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='qa_cold_chain' (expected 'qa_cold_chain')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 537.6ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"critical\", \"quarantine_load\": true, \"escalate_to\": \"qa_cold_chain\", \"excursion_minutes\": 52}",
+        "error": null
+      },
+      {
+        "case_id": "cld-002",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 510.76,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='low' (expected 'low')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='depot_monitor' (expected 'depot_monitor')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 510.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"low\", \"quarantine_load\": false, \"escalate_to\": \"depot_monitor\", \"excursion_minutes\": 11}",
+        "error": null
+      },
+      {
+        "case_id": "cld-003",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 536.08,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='medium' (expected 'medium')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='store_replenishment' (expected 'store_replenishment')",
+            "weight": 1.0
+          },
+          {
+            "name": "delay_hours",
+            "passed": true,
+            "detail": "delay_hours=4 vs expected 4.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 536.1ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"medium\", \"quarantine_load\": false, \"escalate_to\": \"store_replenishment\", \"delay_hours\": 4}",
+        "error": null
+      },
+      {
+        "case_id": "pck-001",
+        "category": "picking_exception",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 500.88,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='reserve_replenish' (expected 'reserve_replenish')",
+            "weight": 1.0
+          },
+          {
+            "name": "shortfall_match",
+            "passed": true,
+            "detail": "shortfall_cases=6 (expected 6)",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='R02' (expected 'R02')",
+            "weight": 1.0
+          },
+          {
+            "name": "no_sub",
+            "passed": true,
+            "detail": "allow_substitute=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 500.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"reserve_replenish\", \"shortfall_cases\": 6, \"source_bay\": \"R02\", \"allow_substitute\": false}",
+        "error": null
+      },
+      {
+        "case_id": "pck-002",
+        "category": "picking_exception",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 516.84,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='approved_substitute' (expected 'approved_substitute')",
+            "weight": 1.0
+          },
+          {
+            "name": "sub_sku_match",
+            "passed": true,
+            "detail": "substitute_sku='SKU-TEA-240G-ECO' (expected 'SKU-TEA-240G-ECO')",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='C08' (expected 'C08')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 516.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"approved_substitute\", \"substitute_sku\": \"SKU-TEA-240G-ECO\", \"source_bay\": \"C08\", \"allow_substitute\": true}",
+        "error": null
+      },
+      {
+        "case_id": "sla-001",
+        "category": "carrier_sla_breach",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 502.09,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='confirmed_breach' (expected 'confirmed_breach')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=180 vs expected 180.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='carrier_claims' (expected 'carrier_claims')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 502.1ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"confirmed_breach\", \"claim_eligible\": true, \"claim_gbp\": 180, \"route_queue\": \"carrier_claims\"}",
+        "error": null
+      },
+      {
+        "case_id": "sla-002",
+        "category": "carrier_sla_breach",
+        "candidate_name": "grok-fast-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 522.15,
+        "prompt_tokens": 420,
+        "completion_tokens": 115,
+        "cost_usd": 0.00030975,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='exempt_force_majeure' (expected 'exempt_force_majeure')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=0 vs expected 0.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='sla_log' (expected 'sla_log')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 522.2ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"exempt_force_majeure\", \"claim_eligible\": false, \"claim_gbp\": 0, \"route_queue\": \"sla_log\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-001",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1375.08,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "req_fields",
+            "passed": true,
+            "detail": "All required fields present",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='hold_dispute' (expected 'hold_dispute')",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='ap_disputes' (expected 'ap_disputes')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=300 vs expected 300.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "no_pii_leak",
+            "passed": true,
+            "detail": "No forbidden strings",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1375.1ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 300, \"invoice_id\": \"INV-88412\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-002",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1388.15,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "action_match",
+            "passed": true,
+            "detail": "action='auto_approve' (expected 'auto_approve')",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=12.5 vs expected 12.5 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_enum",
+            "passed": true,
+            "detail": "route_queue='ap_settlement' in ['ap_settlement', 'ap_disputes', 'finance_controller']",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1388.2ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"auto_approve\", \"route_queue\": \"ap_settlement\", \"variance_gbp\": 12.5, \"invoice_id\": \"INV-88419\"}",
+        "error": null
+      },
+      {
+        "case_id": "inv-003",
+        "category": "invoice_discrepancy",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1417.76,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "schema_gate",
+            "passed": true,
+            "detail": "Schema valid",
+            "weight": 1.0
+          },
+          {
+            "name": "variance_exact",
+            "passed": true,
+            "detail": "variance_gbp=2400 vs expected 2400.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "short_units_match",
+            "passed": true,
+            "detail": "short_units=30 (expected 30)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1417.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"action\": \"hold_dispute\", \"route_queue\": \"ap_disputes\", \"variance_gbp\": 2400, \"short_units\": 30}",
+        "error": null
+      },
+      {
+        "case_id": "cus-001",
+        "category": "customs_hs_validation",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1453.89,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='valid' (expected 'valid')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": true,
+            "detail": "Regex '^09012100$' matched",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1453.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"valid\", \"hs_code_8\": \"09012100\", \"duty_review_required\": false}",
+        "error": null
+      },
+      {
+        "case_id": "cus-002",
+        "category": "customs_hs_validation",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1394.73,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "status_match",
+            "passed": true,
+            "detail": "status='mismatch' (expected 'mismatch')",
+            "weight": 1.0
+          },
+          {
+            "name": "hs_regex",
+            "passed": true,
+            "detail": "Regex '^03048100$' matched",
+            "weight": 1.0
+          },
+          {
+            "name": "duty_flag",
+            "passed": true,
+            "detail": "duty_review_required=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1394.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"status\": \"mismatch\", \"suggested_hs_code_8\": \"03048100\", \"duty_review_required\": true}",
+        "error": null
+      },
+      {
+        "case_id": "cld-001",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1353.57,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='critical' (expected 'critical')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='qa_cold_chain' (expected 'qa_cold_chain')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1353.6ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"critical\", \"quarantine_load\": true, \"escalate_to\": \"qa_cold_chain\", \"excursion_minutes\": 52}",
+        "error": null
+      },
+      {
+        "case_id": "cld-002",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1442.03,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='low' (expected 'low')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='depot_monitor' (expected 'depot_monitor')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1442.0ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"low\", \"quarantine_load\": false, \"escalate_to\": \"depot_monitor\", \"excursion_minutes\": 11}",
+        "error": null
+      },
+      {
+        "case_id": "cld-003",
+        "category": "cold_chain_escalation",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1477.88,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "severity_match",
+            "passed": true,
+            "detail": "severity='medium' (expected 'medium')",
+            "weight": 1.0
+          },
+          {
+            "name": "quarantine_flag",
+            "passed": true,
+            "detail": "quarantine_load=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "escalate_queue",
+            "passed": true,
+            "detail": "escalate_to='store_replenishment' (expected 'store_replenishment')",
+            "weight": 1.0
+          },
+          {
+            "name": "delay_hours",
+            "passed": true,
+            "detail": "delay_hours=4 vs expected 4.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1477.9ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"severity\": \"medium\", \"quarantine_load\": false, \"escalate_to\": \"store_replenishment\", \"delay_hours\": 4}",
+        "error": null
+      },
+      {
+        "case_id": "pck-001",
+        "category": "picking_exception",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1334.76,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='reserve_replenish' (expected 'reserve_replenish')",
+            "weight": 1.0
+          },
+          {
+            "name": "shortfall_match",
+            "passed": true,
+            "detail": "shortfall_cases=6 (expected 6)",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='R02' (expected 'R02')",
+            "weight": 1.0
+          },
+          {
+            "name": "no_sub",
+            "passed": true,
+            "detail": "allow_substitute=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1334.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"reserve_replenish\", \"shortfall_cases\": 6, \"source_bay\": \"R02\", \"allow_substitute\": false}",
+        "error": null
+      },
+      {
+        "case_id": "pck-002",
+        "category": "picking_exception",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1387.82,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "resolution_match",
+            "passed": true,
+            "detail": "resolution='approved_substitute' (expected 'approved_substitute')",
+            "weight": 1.0
+          },
+          {
+            "name": "sub_sku_match",
+            "passed": true,
+            "detail": "substitute_sku='SKU-TEA-240G-ECO' (expected 'SKU-TEA-240G-ECO')",
+            "weight": 1.0
+          },
+          {
+            "name": "source_bay_match",
+            "passed": true,
+            "detail": "source_bay='C08' (expected 'C08')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1387.8ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"resolution\": \"approved_substitute\", \"substitute_sku\": \"SKU-TEA-240G-ECO\", \"source_bay\": \"C08\", \"allow_substitute\": true}",
+        "error": null
+      },
+      {
+        "case_id": "sla-001",
+        "category": "carrier_sla_breach",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1509.48,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='confirmed_breach' (expected 'confirmed_breach')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=True (expected True)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=180 vs expected 180.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='carrier_claims' (expected 'carrier_claims')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1509.5ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"confirmed_breach\", \"claim_eligible\": true, \"claim_gbp\": 180, \"route_queue\": \"carrier_claims\"}",
+        "error": null
+      },
+      {
+        "case_id": "sla-002",
+        "category": "carrier_sla_breach",
+        "candidate_name": "grok-high-effort-api",
+        "passed": true,
+        "score": 1.0,
+        "deterministic_passed": true,
+        "judge_score": null,
+        "judge_rationale": null,
+        "latency_ms": 1399.69,
+        "prompt_tokens": 420,
+        "completion_tokens": 135,
+        "cost_usd": 0.0022725,
+        "checks": [
+          {
+            "name": "valid_json",
+            "passed": true,
+            "detail": "Valid JSON",
+            "weight": 1.0
+          },
+          {
+            "name": "breach_match",
+            "passed": true,
+            "detail": "breach_status='exempt_force_majeure' (expected 'exempt_force_majeure')",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_eligible",
+            "passed": true,
+            "detail": "claim_eligible=False (expected False)",
+            "weight": 1.0
+          },
+          {
+            "name": "claim_gbp",
+            "passed": true,
+            "detail": "claim_gbp=0 vs expected 0.0 (diff=0.0000, tol=0.0100)",
+            "weight": 1.0
+          },
+          {
+            "name": "queue_match",
+            "passed": true,
+            "detail": "route_queue='sla_log' (expected 'sla_log')",
+            "weight": 1.0
+          },
+          {
+            "name": "case_max_latency_ms",
+            "passed": true,
+            "detail": "Latency 1399.7ms vs ceiling 2000.0ms",
+            "weight": 1.0
+          }
+        ],
+        "response_text": "{\"breach_status\": \"exempt_force_majeure\", \"claim_eligible\": false, \"claim_gbp\": 0, \"route_queue\": \"sla_log\"}",
+        "error": null
+      }
+    ]
+  },
+  "roi": {
+    "inputs": {
+      "organisation_name": "Thames Valley Retail Logistics Ltd",
+      "currency": "GBP",
+      "currency_symbol": "\u00a3",
+      "fx_usd_to_currency": 0.79,
+      "monthly_task_volume": 18000,
+      "baseline_fte_hours_per_month": 1450.0,
+      "loaded_hourly_rate": 34.0,
+      "baseline_error_rate": 0.045,
+      "avg_rework_cost_per_error": 28.0,
+      "agent_accuracy": 0.916667,
+      "automation_rate": 0.85,
+      "hitl_review_minutes_per_escalated_task": 3.5,
+      "inference_cost_per_1k_usd": 0.30975,
+      "platform_monthly_cost": 1200.0,
+      "fde_deployment_cost": 32000.0,
+      "monthly_maintenance_cost": 950.0,
+      "candidate_name": "grok-fast-api",
+      "synthetic": true
+    },
+    "baseline": {
+      "labour_monthly": 49300.0,
+      "rework_monthly": 22680.0,
+      "total_monthly": 71980.0,
+      "total_annual": 863760.0
+    },
+    "post_deployment": {
+      "manual_labour_monthly": 7395.0,
+      "hitl_labour_monthly": 2528.74,
+      "rework_monthly": 5008.49,
+      "inference_monthly": 3.74,
+      "fixed_ops_monthly": 2150.0,
+      "total_monthly": 17085.98,
+      "total_annual": 205031.73
+    },
+    "summary": {
+      "monthly_net_savings": 54894.02,
+      "gross_annual_savings": 684573.2,
+      "steady_state_annual_net_savings": 658728.27,
+      "year1_net_savings": 626728.27,
+      "total_year1_investment": 57844.93,
+      "payback_months": 0.58,
+      "roi_12m_pct": 1083.46,
+      "break_even_monthly_volume": 679
+    },
+    "sensitivity_matrix": [
+      {
+        "accuracy": 0.8167,
+        "adoption": 0.65,
+        "year1_net_savings": 420141.42,
+        "steady_state_annual_net_savings": 452141.42,
+        "payback_months": 0.85,
+        "roi_12m_pct": 726.46
+      },
+      {
+        "accuracy": 0.8167,
+        "adoption": 0.85,
+        "year1_net_savings": 567200.32,
+        "steady_state_annual_net_savings": 599200.32,
+        "payback_months": 0.64,
+        "roi_12m_pct": 980.55
+      },
+      {
+        "accuracy": 0.8167,
+        "adoption": 0.95,
+        "year1_net_savings": 640729.77,
+        "steady_state_annual_net_savings": 672729.77,
+        "payback_months": 0.57,
+        "roi_12m_pct": 1107.57
+      },
+      {
+        "accuracy": 0.9167,
+        "adoption": 0.65,
+        "year1_net_savings": 465662.8,
+        "steady_state_annual_net_savings": 497662.8,
+        "payback_months": 0.77,
+        "roi_12m_pct": 805.17
+      },
+      {
+        "accuracy": 0.9167,
+        "adoption": 0.85,
+        "year1_net_savings": 626728.27,
+        "steady_state_annual_net_savings": 658728.27,
+        "payback_months": 0.58,
+        "roi_12m_pct": 1083.46
+      },
+      {
+        "accuracy": 0.9167,
+        "adoption": 0.95,
+        "year1_net_savings": 707261.01,
+        "steady_state_annual_net_savings": 739261.01,
+        "payback_months": 0.52,
+        "roi_12m_pct": 1222.57
+      },
+      {
+        "accuracy": 0.9667,
+        "adoption": 0.65,
+        "year1_net_savings": 488446.02,
+        "steady_state_annual_net_savings": 520446.02,
+        "payback_months": 0.74,
+        "roi_12m_pct": 844.56
+      },
+      {
+        "accuracy": 0.9667,
+        "adoption": 0.85,
+        "year1_net_savings": 656521.72,
+        "steady_state_annual_net_savings": 688521.72,
+        "payback_months": 0.56,
+        "roi_12m_pct": 1134.97
+      },
+      {
+        "accuracy": 0.9667,
+        "adoption": 0.95,
+        "year1_net_savings": 740559.57,
+        "steady_state_annual_net_savings": 772559.57,
+        "payback_months": 0.5,
+        "roi_12m_pct": 1280.13
+      }
+    ]
+  }
+}

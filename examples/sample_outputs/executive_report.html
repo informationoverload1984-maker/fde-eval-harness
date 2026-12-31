@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FDE Executive Dashboard | Thames Valley Retail Logistics Ltd</title>
+  <style>
+    :root {
+      --bg: #07111F;
+      --panel: #0B182B;
+      --panel-alt: #0E2038;
+      --border: rgba(56, 189, 248, 0.24);
+      --border-strong: rgba(56, 189, 248, 0.52);
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --emerald: #34D399;
+      --rose: #FB7185;
+      --slate: #64748B;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .spec-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .pill {
+      background: rgba(11, 24, 43, 0.9);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 3px;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--amber); font-weight: 600; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: rgba(11, 24, 43, 0.92);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      padding: 14px 16px;
+      border-radius: 3px;
+    }
+    .kpi.highlight { border-top-color: var(--amber); }
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 23px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--text);
+    }
+    .kpi-value.pos { color: var(--emerald); }
+    .kpi-value.neg { color: var(--rose); }
+    .kpi-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 960px) {
+      .section-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: rgba(11, 24, 43, 0.93);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+      padding-bottom: 10px;
+    }
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0;
+    }
+    .panel-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .inspector-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .inspector-row span:first-child { color: var(--muted); }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .status-frontier { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border: 1px solid var(--cyan); }
+    .status-dominated { background: rgba(100, 116, 139, 0.22); color: #CBD5E1; border: 1px solid var(--slate); }
+    .cat-bar-wrap { margin-top: 12px; }
+    .cat-bar-item { margin-bottom: 8px; font-family: var(--mono); font-size: 11px; }
+    .cat-bar-label { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 3px; }
+    .cat-bar-track { height: 6px; background: rgba(148, 163, 184, 0.16); border-radius: 2px; overflow: hidden; }
+    .cat-bar-fill { height: 100%; background: var(--cyan); }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr);
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    .slider-group { margin-bottom: 16px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .slider-head output { color: var(--amber); font-weight: 700; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+    .btn-reset {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: rgba(56, 189, 248, 0.14); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      text-align: right;
+    }
+    th {
+      background: rgba(14, 32, 56, 0.9);
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    .footnote {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="spec-tag">SPEC // FDE-HARNESS v0.1.0 // PARETO + CFO TELEMETRY</div>
+        <h1>Thames Valley Retail Logistics Ltd</h1>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">CASES: <strong>12</strong></span>
+        <span class="pill">CANDIDATES: <strong>4</strong></span>
+        <span class="pill">SELECTED: <strong>grok-fast-api</strong></span>
+        <span class="pill">FRONTIER: <strong>3</strong> / DOMINATED: <strong>1</strong></span>
+      </div>
+    </header>
+    <div id="synthetic-banner" role="note" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.55);color:#FDE68A;padding:8px 12px;margin-bottom:24px;font-family:var(--mono);font-size:12px;">Synthetic demonstration data: illustrative figures only, not measured production results.</div>
+
+    <section class="kpi-grid" aria-label="Live CFO Financial KPIs">
+      <div class="kpi highlight">
+        <div class="kpi-label">Year 1 Net Savings</div>
+        <div class="kpi-value pos" id="kpi-year1-net">£626,728.27</div>
+        <div class="kpi-sub">After one-off FDE deployment</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Steady-State Annual Net</div>
+        <div class="kpi-value pos" id="kpi-steady-net">£658,728.27</div>
+        <div class="kpi-sub">Annualised run-rate savings</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Payback Period</div>
+        <div class="kpi-value" id="kpi-payback">0.58 mo</div>
+        <div class="kpi-sub">Deployment cost recovery</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">12-Month ROI</div>
+        <div class="kpi-value" id="kpi-roi-pct">1083.5%</div>
+        <div class="kpi-sub">Net Year 1 / Year 1 spend</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Break-Even Volume</div>
+        <div class="kpi-value" id="kpi-breakeven">679 / mo</div>
+        <div class="kpi-sub">Steady-state fixed ops cover</div>
+      </div>
+    </section>
+
+    <section class="section-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">01 // 3D Pareto Frontier (Accuracy x p95 Latency x Cost)</h2>
+          <span class="panel-note">Hover or click any node to inspect</span>
+        </div>
+        <svg id="pareto-svg" viewBox="0 0 820 430" width="100%" role="img" aria-label="3D Pareto Frontier Chart">
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1"/>
+    </pattern>
+    <filter id="cyan-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="74" y="42" width="690" height="324" fill="url(#bp-grid)" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+  <line x1="74" y1="366.0" x2="764" y2="366.0" stroke="rgba(56,189,248,0.14)" stroke-dasharray="3 4"/>
+  <text x="64" y="370.0" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">60%</text>
+  <line x1="74" y1="292.4" x2="764" y2="292.4" stroke="rgba(56,189,248,0.14)" stroke-dasharray="3 4"/>
+  <text x="64" y="296.4" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">70%</text>
+  <line x1="74" y1="218.7" x2="764" y2="218.7" stroke="rgba(56,189,248,0.14)" stroke-dasharray="3 4"/>
+  <text x="64" y="222.7" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">80%</text>
+  <line x1="74" y1="145.1" x2="764" y2="145.1" stroke="rgba(56,189,248,0.14)" stroke-dasharray="3 4"/>
+  <text x="64" y="149.1" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">90%</text>
+  <line x1="74" y1="71.5" x2="764" y2="71.5" stroke="rgba(56,189,248,0.14)" stroke-dasharray="3 4"/>
+  <text x="64" y="75.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">100%</text>
+  <line x1="74.0" y1="42" x2="74.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="74.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">0 ms</text>
+  <line x1="212.0" y1="42" x2="212.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="212.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">360 ms</text>
+  <line x1="350.0" y1="42" x2="350.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="350.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">720 ms</text>
+  <line x1="488.0" y1="42" x2="488.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="488.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">1080 ms</text>
+  <line x1="626.0" y1="42" x2="626.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="626.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">1440 ms</text>
+  <line x1="764.0" y1="42" x2="764.0" y2="366" stroke="rgba(56,189,248,0.12)" stroke-dasharray="3 4"/>
+  <text x="764.0" y="388" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">1800 ms</text>
+  <text x="419.0" y="416" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">P95 LATENCY (MS, LOWER IS BETTER)</text>
+  <text x="18" y="204.0" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2" transform="rotate(-90 18 204.0)">ACCURACY (%, HIGHER IS BETTER)</text>
+  <polyline points="144.2,255.5 279.8,132.8 646.0,71.5" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="7 5" opacity="0.85"/>
+  <g class="pareto-node" data-candidate="grok-high-effort-api" tabindex="0" style="cursor:pointer" aria-label="grok-high-effort-api 100.0% 1492.1ms $2.272 FRONTIER">
+    <line x1="646.0" y1="71.5" x2="608.0" y2="123.5" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+    <circle cx="646.0" cy="71.5" r="33.0" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.35"/>
+    <circle cx="646.0" cy="71.5" r="28.0" fill="rgba(56,189,248,0.24)" stroke="#38BDF8" stroke-width="2" filter="url(#cyan-glow)"/>
+    <rect x="432.0" y="105.5" width="176" height="36" rx="3" fill="rgba(7,17,31,0.94)" stroke="#38BDF8" stroke-width="1"/>
+    <text x="440.0" y="119.5" fill="#E0F2FE" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">grok-high-effort-api</text>
+    <text x="440.0" y="133.5" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">100.0% | 1492ms | $2.272/1k</text>
+    <title>grok-high-effort-api: 12/12 passed, p95 1492.1ms, $2.272/1k (FRONTIER)</title>
+  </g>
+  <g class="pareto-node" data-candidate="grok-fast-api" tabindex="0" style="cursor:pointer" aria-label="grok-fast-api 91.7% 536.8ms $0.310 FRONTIER">
+    <line x1="279.8" y1="132.8" x2="311.0" y2="114.8" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+    <circle cx="279.8" cy="132.8" r="22.3" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.35"/>
+    <circle cx="279.8" cy="132.8" r="17.3" fill="rgba(245,158,11,0.28)" stroke="#F59E0B" stroke-width="2" filter="url(#cyan-glow)"/>
+    <rect x="311.0" y="96.8" width="176" height="36" rx="3" fill="rgba(7,17,31,0.94)" stroke="#F59E0B" stroke-width="1"/>
+    <text x="319.0" y="110.8" fill="#FDE68A" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">grok-fast-api</text>
+    <text x="319.0" y="124.8" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">91.7% | 537ms | $0.310/1k</text>
+    <title>grok-fast-api: 11/12 passed, p95 536.8ms, $0.310/1k (FRONTIER)</title>
+  </g>
+  <g class="pareto-node" data-candidate="local-8b-vllm" tabindex="0" style="cursor:pointer" aria-label="local-8b-vllm 75.0% 183.0ms $0.077 FRONTIER">
+    <line x1="144.2" y1="255.5" x2="172.3" y2="237.5" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+    <circle cx="144.2" cy="255.5" r="19.1" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.35"/>
+    <circle cx="144.2" cy="255.5" r="14.1" fill="rgba(56,189,248,0.24)" stroke="#38BDF8" stroke-width="2" filter="url(#cyan-glow)"/>
+    <rect x="172.3" y="219.5" width="176" height="36" rx="3" fill="rgba(7,17,31,0.94)" stroke="#38BDF8" stroke-width="1"/>
+    <text x="180.3" y="233.5" fill="#E0F2FE" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">local-8b-vllm</text>
+    <text x="180.3" y="247.5" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">75.0% | 183ms | $0.077/1k</text>
+    <title>local-8b-vllm: 9/12 passed, p95 183.0ms, $0.077/1k (FRONTIER)</title>
+  </g>
+  <g class="pareto-node" data-candidate="local-32b-ollama" tabindex="0" style="cursor:pointer" aria-label="local-32b-ollama 83.3% 1355.3ms $0.475 Dominated by grok-fast-api">
+    <line x1="593.5" y1="194.2" x2="564.8" y2="181.2" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" opacity="0.7"/>
+    <circle cx="593.5" cy="194.2" r="23.8" fill="none" stroke="#64748B" stroke-width="1" opacity="0.35"/>
+    <circle cx="593.5" cy="194.2" r="18.8" fill="rgba(100,116,139,0.22)" stroke="#64748B" stroke-width="2"/>
+    <rect x="388.8" y="158.2" width="176" height="46" rx="3" fill="rgba(7,17,31,0.94)" stroke="#475569" stroke-width="1"/>
+    <text x="396.8" y="172.2" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">local-32b-ollama</text>
+    <text x="396.8" y="186.2" fill="#CBD5E1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">83.3% | 1355ms | $0.475/1k</text>
+    <text x="396.8" y="199.2" fill="#94A3B8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5">Dominated by grok-fast-api</text>
+  </g>
+  <g transform="translate(84, 20)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#CBD5E1">
+    <circle cx="6" cy="4" r="5" fill="rgba(245,158,11,0.35)" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="16" y="8">Selected Frontier</text>
+    <circle cx="145" cy="4" r="5" fill="rgba(56,189,248,0.3)" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="155" y="8">Pareto Frontier</text>
+    <circle cx="272" cy="4" r="5" fill="rgba(100,116,139,0.3)" stroke="#64748B" stroke-width="1.5"/>
+    <text x="282" y="8">Dominated</text>
+    <text x="372" y="8" fill="#94A3B8">Bubble radius = Cost / 1k tasks (USD)</text>
+  </g>
+</svg>
+      </div>
+
+      <div class="panel" id="candidate-inspector">
+        <div class="panel-head">
+          <h2 class="panel-title">02 // Candidate Telemetry</h2>
+          <span class="panel-note" id="insp-badge"></span>
+        </div>
+        <div id="insp-body"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">03 // Interactive CFO Payback and Sensitivity Calculator</h2>
+        <button type="button" class="btn-reset" id="btn-reset-roi">Reset Baseline</button>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slider-monthly-volume">Monthly Task Volume</label>
+              <output id="out-monthly-volume">18,000 tasks</output>
+            </div>
+            <input type="range" id="slider-monthly-volume" name="monthly_task_volume" min="3500" max="54000" step="500" value="18000" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slider-hourly-rate">Loaded Hourly FTE Cost (£/hr)</label>
+              <output id="out-hourly-rate">£34.00</output>
+            </div>
+            <input type="range" id="slider-hourly-rate" name="loaded_hourly_rate" min="17" max="85" step="1" value="34" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <label for="slider-deployment-cost">One-Off FDE Deployment Cost (£)</label>
+              <output id="out-deployment-cost">£32,000.00</output>
+            </div>
+            <input type="range" id="slider-deployment-cost" name="fde_deployment_cost" min="0" max="100000" step="1000" value="32000" />
+          </div>
+
+          <div class="footnote">
+            Uses exact <code>fde_harness.roi</code> equations. Baseline FTE hours scale linearly with monthly task volume at the seeded minutes-per-task rate so baseline values match <code>roi.py</code> to the penny.
+          </div>
+        </div>
+
+        <div>
+          <table aria-label="3x3 Accuracy vs Adoption Sensitivity Matrix">
+            <thead>
+              <tr>
+                <th>Accuracy</th>
+                <th>Adoption</th>
+                <th>Year 1 Net</th>
+                <th>Payback (mo)</th>
+                <th>12m ROI</th>
+              </tr>
+            </thead>
+            <tbody id="sensitivity-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="fde-harness-data" type="application/json">{"selected_candidate":"grok-fast-api","summaries":[{"name":"local-8b-vllm","provider":"replay","model_id":"qwen2.5-7b-instruct-vllm","total_cases":12,"passed_cases":9,"accuracy":0.75,"mean_score":0.902778,"mean_judge_score":null,"p50_latency_ms":164.2,"p95_latency_ms":183.03,"mean_latency_ms":162.5,"total_prompt_tokens":5040,"total_completion_tokens":1320,"cost_per_1k_usd":0.0768,"error_count":0,"provider_error_count":0,"valid_completions":12,"category_accuracy":{"carrier_sla_breach":0.5,"cold_chain_escalation":1.0,"customs_hs_validation":0.5,"invoice_discrepancy":0.666667,"picking_exception":1.0}},{"name":"local-32b-ollama","provider":"replay","model_id":"qwen2.5:32b-instruct","total_cases":12,"passed_cases":10,"accuracy":0.833333,"mean_score":0.955556,"mean_judge_score":null,"p50_latency_ms":1289.84,"p95_latency_ms":1355.34,"mean_latency_ms":1293.04,"total_prompt_tokens":5040,"total_completion_tokens":1440,"cost_per_1k_usd":0.4752,"error_count":0,"provider_error_count":0,"valid_completions":12,"category_accuracy":{"carrier_sla_breach":1.0,"cold_chain_escalation":0.666667,"customs_hs_validation":0.5,"invoice_discrepancy":1.0,"picking_exception":1.0}},{"name":"grok-fast-api","provider":"replay","model_id":"grok-3-mini-fast","total_cases":12,"passed_cases":11,"accuracy":0.916667,"mean_score":0.983333,"mean_judge_score":null,"p50_latency_ms":505.06,"p95_latency_ms":536.78,"mean_latency_ms":507.41,"total_prompt_tokens":5040,"total_completion_tokens":1380,"cost_per_1k_usd":0.30975,"error_count":0,"provider_error_count":0,"valid_completions":12,"category_accuracy":{"carrier_sla_breach":1.0,"cold_chain_escalation":1.0,"customs_hs_validation":0.5,"invoice_discrepancy":1.0,"picking_exception":1.0}},{"name":"grok-high-effort-api","provider":"replay","model_id":"grok-3-reasoning","total_cases":12,"passed_cases":12,"accuracy":1.0,"mean_score":1.0,"mean_judge_score":null,"p50_latency_ms":1397.21,"p95_latency_ms":1492.1,"mean_latency_ms":1411.24,"total_prompt_tokens":5040,"total_completion_tokens":1620,"cost_per_1k_usd":2.2725,"error_count":0,"provider_error_count":0,"valid_completions":12,"category_accuracy":{"carrier_sla_breach":1.0,"cold_chain_escalation":1.0,"customs_hs_validation":1.0,"invoice_discrepancy":1.0,"picking_exception":1.0}}],"pareto_frontier":[{"candidate_name":"grok-high-effort-api","accuracy":1.0,"p95_latency_ms":1492.1,"cost_per_1k_usd":2.2725,"is_frontier":true,"dominated_by":[],"excluded_reason":null},{"candidate_name":"grok-fast-api","accuracy":0.916667,"p95_latency_ms":536.78,"cost_per_1k_usd":0.30975,"is_frontier":true,"dominated_by":[],"excluded_reason":null},{"candidate_name":"local-8b-vllm","accuracy":0.75,"p95_latency_ms":183.03,"cost_per_1k_usd":0.0768,"is_frontier":true,"dominated_by":[],"excluded_reason":null},{"candidate_name":"local-32b-ollama","accuracy":0.833333,"p95_latency_ms":1355.34,"cost_per_1k_usd":0.4752,"is_frontier":false,"dominated_by":["grok-fast-api"],"excluded_reason":null}],"roi":{"inputs":{"organisation_name":"Thames Valley Retail Logistics Ltd","currency":"GBP","currency_symbol":"\u00a3","fx_usd_to_currency":0.79,"monthly_task_volume":18000,"baseline_fte_hours_per_month":1450.0,"loaded_hourly_rate":34.0,"baseline_error_rate":0.045,"avg_rework_cost_per_error":28.0,"agent_accuracy":0.916667,"automation_rate":0.85,"hitl_review_minutes_per_escalated_task":3.5,"inference_cost_per_1k_usd":0.30975,"platform_monthly_cost":1200.0,"fde_deployment_cost":32000.0,"monthly_maintenance_cost":950.0,"candidate_name":"grok-fast-api","synthetic":true},"baseline":{"labour_monthly":49300.0,"rework_monthly":22680.0,"total_monthly":71980.0,"total_annual":863760.0},"post_deployment":{"manual_labour_monthly":7395.0,"hitl_labour_monthly":2528.74,"rework_monthly":5008.49,"inference_monthly":3.74,"fixed_ops_monthly":2150.0,"total_monthly":17085.98,"total_annual":205031.73},"summary":{"monthly_net_savings":54894.02,"gross_annual_savings":684573.2,"steady_state_annual_net_savings":658728.27,"year1_net_savings":626728.27,"total_year1_investment":57844.93,"payback_months":0.58,"roi_12m_pct":1083.46,"break_even_monthly_volume":679},"sensitivity_matrix":[{"accuracy":0.8167,"adoption":0.65,"year1_net_savings":420141.42,"steady_state_annual_net_savings":452141.42,"payback_months":0.85,"roi_12m_pct":726.46},{"accuracy":0.8167,"adoption":0.85,"year1_net_savings":567200.32,"steady_state_annual_net_savings":599200.32,"payback_months":0.64,"roi_12m_pct":980.55},{"accuracy":0.8167,"adoption":0.95,"year1_net_savings":640729.77,"steady_state_annual_net_savings":672729.77,"payback_months":0.57,"roi_12m_pct":1107.57},{"accuracy":0.9167,"adoption":0.65,"year1_net_savings":465662.8,"steady_state_annual_net_savings":497662.8,"payback_months":0.77,"roi_12m_pct":805.17},{"accuracy":0.9167,"adoption":0.85,"year1_net_savings":626728.27,"steady_state_annual_net_savings":658728.27,"payback_months":0.58,"roi_12m_pct":1083.46},{"accuracy":0.9167,"adoption":0.95,"year1_net_savings":707261.01,"steady_state_annual_net_savings":739261.01,"payback_months":0.52,"roi_12m_pct":1222.57},{"accuracy":0.9667,"adoption":0.65,"year1_net_savings":488446.02,"steady_state_annual_net_savings":520446.02,"payback_months":0.74,"roi_12m_pct":844.56},{"accuracy":0.9667,"adoption":0.85,"year1_net_savings":656521.72,"steady_state_annual_net_savings":688521.72,"payback_months":0.56,"roi_12m_pct":1134.97},{"accuracy":0.9667,"adoption":0.95,"year1_net_savings":740559.57,"steady_state_annual_net_savings":772559.57,"payback_months":0.5,"roi_12m_pct":1280.13}]}}</script>
+  <script>
+    (function () {
+      "use strict";
+      const state = JSON.parse(document.getElementById("fde-harness-data").textContent);
+      const baseInputs = state.roi.inputs;
+      const sym = baseInputs.currency_symbol || "£";
+      const baseHoursPerTask = baseInputs.baseline_fte_hours_per_month / baseInputs.monthly_task_volume;
+
+      function fmtMoney(v) {
+        const sign = v < 0 ? "-" : "";
+        return sign + sym + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function computeCore(inp) {
+        const baselineLabour = inp.baseline_fte_hours_per_month * inp.loaded_hourly_rate;
+        const baselineRework = inp.monthly_task_volume * inp.baseline_error_rate * inp.avg_rework_cost_per_error;
+        const baselineTotal = baselineLabour + baselineRework;
+
+        const automatedTasks = inp.monthly_task_volume * inp.automation_rate;
+        const manualTasks = inp.monthly_task_volume - automatedTasks;
+        const escalatedTasks = automatedTasks * (1.0 - inp.agent_accuracy);
+
+        const postManualLabour = baselineLabour * (1.0 - inp.automation_rate);
+        const postHitlLabour = ((escalatedTasks * inp.hitl_review_minutes_per_escalated_task) / 60.0) * inp.loaded_hourly_rate;
+        const postRework = (manualTasks + escalatedTasks) * inp.baseline_error_rate * inp.avg_rework_cost_per_error;
+        const postInference = (automatedTasks / 1000.0) * inp.inference_cost_per_1k_usd * inp.fx_usd_to_currency;
+        const postFixedOps = inp.platform_monthly_cost + inp.monthly_maintenance_cost;
+        const postTotal = postManualLabour + postHitlLabour + postRework + postInference + postFixedOps;
+
+        const monthlyNet = baselineTotal - postTotal;
+        const steadyAnnualNet = monthlyNet * 12.0;
+        const year1Net = steadyAnnualNet - inp.fde_deployment_cost;
+        const totalYear1Inv = inp.fde_deployment_cost + (postInference + postFixedOps) * 12.0;
+        const payback = monthlyNet > 0 ? inp.fde_deployment_cost / monthlyNet : null;
+        const roi12m = totalYear1Inv > 0 ? (year1Net / totalYear1Inv) * 100.0 : 0.0;
+
+        const unitSavings = (baselineTotal - (postManualLabour + postHitlLabour + postRework + postInference)) / inp.monthly_task_volume;
+        const breakeven = unitSavings > 0 ? (postFixedOps === 0 ? 0 : Math.ceil(postFixedOps / unitSavings)) : null;
+
+        return {
+          monthlyNet,
+          steadyAnnualNet,
+          year1Net,
+          payback,
+          roi12m,
+          breakeven,
+        };
+      }
+
+      function renderInspector(candidateName) {
+        const summary = state.summaries.find((s) => s.name === candidateName) || state.summaries[0];
+        const point = state.pareto_frontier.find((p) => p.candidate_name === summary.name) || {};
+        const badge = document.getElementById("insp-badge");
+        badge.innerHTML = point.excluded_reason
+          ? '<span class="status-badge status-dominated">EXCLUDED</span>'
+          : point.is_frontier
+          ? '<span class="status-badge status-frontier">FRONTIER</span>'
+          : '<span class="status-badge status-dominated">DOMINATED</span>';
+
+        const domText = point.excluded_reason === "Excluded (0% accuracy / provider errors)"
+          ? "Excluded (0% accuracy / provider errors)"
+          : point.excluded_reason
+          ? "Excluded (latency unavailable)"
+          : (point.dominated_by && point.dominated_by.length)
+          ? point.dominated_by.join(", ")
+          : "None";
+
+        let catHtml = '<div class="cat-bar-wrap">';
+        const cats = summary.category_accuracy || {};
+        for (const key of Object.keys(cats).sort()) {
+          const pct = (cats[key] * 100).toFixed(1);
+          catHtml += '<div class="cat-bar-item">'
+            + '<div class="cat-bar-label"><span>' + key + '</span><span>' + pct + '%</span></div>'
+            + '<div class="cat-bar-track"><div class="cat-bar-fill" style="width:' + pct + '%"></div></div>'
+            + '</div>';
+        }
+        catHtml += "</div>";
+
+        document.getElementById("insp-body").innerHTML =
+          '<div class="inspector-row"><span>Candidate</span><strong>' + summary.name + '</strong></div>'
+          + '<div class="inspector-row"><span>Model ID</span><span>' + summary.model_id + '</span></div>'
+          + '<div class="inspector-row"><span>Accuracy</span><span>' + (summary.accuracy * 100).toFixed(1) + '% (' + summary.passed_cases + '/' + summary.total_cases + ')</span></div>'
+          + '<div class="inspector-row"><span>p50 / p95 Latency</span><span>' + (summary.p50_latency_ms == null ? 'N/A' : summary.p50_latency_ms.toFixed(1) + ' ms') + ' / ' + (summary.p95_latency_ms == null ? 'N/A' : summary.p95_latency_ms.toFixed(1) + ' ms') + '</span></div>'
+          + '<div class="inspector-row"><span>Cost / 1k Tasks</span><span>$' + summary.cost_per_1k_usd.toFixed(3) + '</span></div>'
+          + '<div class="inspector-row"><span>Dominated By</span><span>' + domText + '</span></div>'
+          + catHtml;
+      }
+
+      document.querySelectorAll(".pareto-node").forEach((node) => {
+        const name = node.getAttribute("data-candidate");
+        node.addEventListener("mouseenter", () => renderInspector(name));
+        node.addEventListener("click", () => renderInspector(name));
+        node.addEventListener("focus", () => renderInspector(name));
+      });
+
+      const slVol = document.getElementById("slider-monthly-volume");
+      const slRate = document.getElementById("slider-hourly-rate");
+      const slDep = document.getElementById("slider-deployment-cost");
+
+      function recalc() {
+        const vol = Number(slVol.value);
+        const rate = Number(slRate.value);
+        const dep = Number(slDep.value);
+
+        document.getElementById("out-monthly-volume").textContent = vol.toLocaleString("en-GB") + " tasks";
+        document.getElementById("out-hourly-rate").textContent = sym + rate.toFixed(2);
+        document.getElementById("out-deployment-cost").textContent = fmtMoney(dep);
+
+        const current = Object.assign({}, baseInputs, {
+          monthly_task_volume: vol,
+          baseline_fte_hours_per_month: baseHoursPerTask * vol,
+          loaded_hourly_rate: rate,
+          fde_deployment_cost: dep,
+        });
+        const res = computeCore(current);
+
+        const elY1 = document.getElementById("kpi-year1-net");
+        elY1.textContent = fmtMoney(res.year1Net);
+        elY1.className = "kpi-value " + (res.year1Net >= 0 ? "pos" : "neg");
+
+        const elSt = document.getElementById("kpi-steady-net");
+        elSt.textContent = fmtMoney(res.steadyAnnualNet);
+        elSt.className = "kpi-value " + (res.steadyAnnualNet >= 0 ? "pos" : "neg");
+
+        document.getElementById("kpi-payback").textContent = res.payback !== null ? res.payback.toFixed(2) + " mo" : "N/A";
+        document.getElementById("kpi-roi-pct").textContent = res.roi12m.toFixed(1) + "%";
+        document.getElementById("kpi-breakeven").textContent = res.breakeven !== null ? res.breakeven.toLocaleString("en-GB") + " / mo" : "N/A";
+
+        const accLevels = [
+          Math.round(Math.max(0.50, current.agent_accuracy - 0.10) * 10000) / 10000,
+          current.agent_accuracy,
+          Math.round(Math.min(0.99, current.agent_accuracy + 0.05) * 10000) / 10000,
+        ];
+        const adoptLevels = [
+          Math.round(Math.max(0.10, current.automation_rate - 0.20) * 10000) / 10000,
+          current.automation_rate,
+          Math.round(Math.min(0.98, current.automation_rate + 0.10) * 10000) / 10000,
+        ];
+
+        let rows = "";
+        for (const acc of accLevels) {
+          for (const adopt of adoptLevels) {
+            const sc = computeCore(Object.assign({}, current, { agent_accuracy: acc, automation_rate: adopt }));
+            const alpha = sc.year1Net > 0 ? Math.min(0.28, 0.06 + (sc.roi12m / 1800) * 0.22) : 0.14;
+            const bg = sc.year1Net >= 0
+              ? "rgba(52,211,153," + alpha.toFixed(3) + ")"
+              : "rgba(251,113,133," + alpha.toFixed(3) + ")";
+            rows += '<tr style="background:' + bg + '">'
+              + "<td>" + (acc * 100).toFixed(1) + "%</td>"
+              + "<td>" + (adopt * 100).toFixed(1) + "%</td>"
+              + "<td>" + fmtMoney(sc.year1Net) + "</td>"
+              + "<td>" + (sc.payback !== null ? sc.payback.toFixed(2) : "N/A") + "</td>"
+              + "<td>" + sc.roi12m.toFixed(1) + "%</td>"
+              + "</tr>";
+          }
+        }
+        document.getElementById("sensitivity-tbody").innerHTML = rows;
+      }
+
+      slVol.addEventListener("input", recalc);
+      slRate.addEventListener("input", recalc);
+      slDep.addEventListener("input", recalc);
+      document.getElementById("btn-reset-roi").addEventListener("click", () => {
+        slVol.value = String(baseInputs.monthly_task_volume);
+        slRate.value = String(Math.round(baseInputs.loaded_hourly_rate));
+        slDep.value = String(Math.round(baseInputs.fde_deployment_cost));
+        recalc();
+      });
+
+      renderInspector(state.selected_candidate);
+      recalc();
+    })();
+  </script>
+</body>
+</html>

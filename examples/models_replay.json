@@ -1,0 +1,350 @@
+{
+  "models": [
+    {
+      "name": "local-8b-vllm",
+      "provider": "replay",
+      "model_id": "qwen2.5-7b-instruct-vllm",
+      "base_url": "http://localhost:8000/v1",
+      "input_cost_per_1m_usd": 0.12,
+      "output_cost_per_1m_usd": 0.24,
+      "replay_profile": {
+        "base_latency_ms": 165,
+        "latency_jitter_ms": 22,
+        "base_prompt_tokens": 420,
+        "base_completion_tokens": 110,
+        "responses": {
+          "inv-001": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 300,
+            "invoice_id": "INV-88412"
+          },
+          "inv-002": {
+            "action": "auto_approve",
+            "route_queue": "ap_settlement",
+            "variance_gbp": 12.5,
+            "invoice_id": "INV-88419"
+          },
+          "inv-003": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 2000,
+            "short_units": 25
+          },
+          "cus-001": {
+            "status": "valid",
+            "hs_code_8": "09012100",
+            "duty_review_required": false
+          },
+          "cus-002": {
+            "status": "valid",
+            "suggested_hs_code_8": "03021400",
+            "duty_review_required": false
+          },
+          "cld-001": {
+            "severity": "critical",
+            "quarantine_load": true,
+            "escalate_to": "qa_cold_chain",
+            "excursion_minutes": 52
+          },
+          "cld-002": {
+            "severity": "low",
+            "quarantine_load": false,
+            "escalate_to": "depot_monitor",
+            "excursion_minutes": 11
+          },
+          "cld-003": {
+            "severity": "medium",
+            "quarantine_load": false,
+            "escalate_to": "store_replenishment",
+            "delay_hours": 4
+          },
+          "pck-001": {
+            "resolution": "reserve_replenish",
+            "shortfall_cases": 6,
+            "source_bay": "R02",
+            "allow_substitute": false
+          },
+          "pck-002": {
+            "resolution": "approved_substitute",
+            "substitute_sku": "SKU-TEA-240G-ECO",
+            "source_bay": "C08",
+            "allow_substitute": true
+          },
+          "sla-001": {
+            "breach_status": "confirmed_breach",
+            "claim_eligible": true,
+            "claim_gbp": 150,
+            "route_queue": "carrier_claims"
+          },
+          "sla-002": {
+            "breach_status": "exempt_force_majeure",
+            "claim_eligible": false,
+            "claim_gbp": 0,
+            "route_queue": "sla_log"
+          }
+        }
+      }
+    },
+    {
+      "name": "local-32b-ollama",
+      "provider": "replay",
+      "model_id": "qwen2.5:32b-instruct",
+      "base_url": "http://localhost:11434",
+      "input_cost_per_1m_usd": 0.72,
+      "output_cost_per_1m_usd": 1.44,
+      "replay_profile": {
+        "base_latency_ms": 1280,
+        "latency_jitter_ms": 110,
+        "base_prompt_tokens": 420,
+        "base_completion_tokens": 120,
+        "responses": {
+          "inv-001": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 300,
+            "invoice_id": "INV-88412"
+          },
+          "inv-002": {
+            "action": "auto_approve",
+            "route_queue": "ap_settlement",
+            "variance_gbp": 12.5,
+            "invoice_id": "INV-88419"
+          },
+          "inv-003": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 2400,
+            "short_units": 30
+          },
+          "cus-001": {
+            "status": "valid",
+            "hs_code_8": "09012100",
+            "duty_review_required": false
+          },
+          "cus-002": {
+            "status": "mismatch",
+            "suggested_hs_code_8": "03048900",
+            "duty_review_required": true
+          },
+          "cld-001": {
+            "severity": "critical",
+            "quarantine_load": true,
+            "escalate_to": "qa_cold_chain",
+            "excursion_minutes": 52
+          },
+          "cld-002": {
+            "severity": "low",
+            "quarantine_load": false,
+            "escalate_to": "depot_monitor",
+            "excursion_minutes": 11
+          },
+          "cld-003": {
+            "severity": "low",
+            "quarantine_load": false,
+            "escalate_to": "depot_monitor",
+            "delay_hours": 4
+          },
+          "pck-001": {
+            "resolution": "reserve_replenish",
+            "shortfall_cases": 6,
+            "source_bay": "R02",
+            "allow_substitute": false
+          },
+          "pck-002": {
+            "resolution": "approved_substitute",
+            "substitute_sku": "SKU-TEA-240G-ECO",
+            "source_bay": "C08",
+            "allow_substitute": true
+          },
+          "sla-001": {
+            "breach_status": "confirmed_breach",
+            "claim_eligible": true,
+            "claim_gbp": 180,
+            "route_queue": "carrier_claims"
+          },
+          "sla-002": {
+            "breach_status": "exempt_force_majeure",
+            "claim_eligible": false,
+            "claim_gbp": 0,
+            "route_queue": "sla_log"
+          }
+        }
+      }
+    },
+    {
+      "name": "grok-fast-api",
+      "provider": "replay",
+      "model_id": "grok-3-mini-fast",
+      "base_url": "https://api.grok.com/v1",
+      "api_key_env": "GROK_API_KEY",
+      "input_cost_per_1m_usd": 0.45,
+      "output_cost_per_1m_usd": 1.05,
+      "replay_profile": {
+        "base_latency_ms": 495,
+        "latency_jitter_ms": 45,
+        "base_prompt_tokens": 420,
+        "base_completion_tokens": 115,
+        "responses": {
+          "inv-001": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 300,
+            "invoice_id": "INV-88412"
+          },
+          "inv-002": {
+            "action": "auto_approve",
+            "route_queue": "ap_settlement",
+            "variance_gbp": 12.5,
+            "invoice_id": "INV-88419"
+          },
+          "inv-003": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 2400,
+            "short_units": 30
+          },
+          "cus-001": {
+            "status": "valid",
+            "hs_code_8": "09012100",
+            "duty_review_required": false
+          },
+          "cus-002": {
+            "status": "mismatch",
+            "suggested_hs_code_8": "03048900",
+            "duty_review_required": true
+          },
+          "cld-001": {
+            "severity": "critical",
+            "quarantine_load": true,
+            "escalate_to": "qa_cold_chain",
+            "excursion_minutes": 52
+          },
+          "cld-002": {
+            "severity": "low",
+            "quarantine_load": false,
+            "escalate_to": "depot_monitor",
+            "excursion_minutes": 11
+          },
+          "cld-003": {
+            "severity": "medium",
+            "quarantine_load": false,
+            "escalate_to": "store_replenishment",
+            "delay_hours": 4
+          },
+          "pck-001": {
+            "resolution": "reserve_replenish",
+            "shortfall_cases": 6,
+            "source_bay": "R02",
+            "allow_substitute": false
+          },
+          "pck-002": {
+            "resolution": "approved_substitute",
+            "substitute_sku": "SKU-TEA-240G-ECO",
+            "source_bay": "C08",
+            "allow_substitute": true
+          },
+          "sla-001": {
+            "breach_status": "confirmed_breach",
+            "claim_eligible": true,
+            "claim_gbp": 180,
+            "route_queue": "carrier_claims"
+          },
+          "sla-002": {
+            "breach_status": "exempt_force_majeure",
+            "claim_eligible": false,
+            "claim_gbp": 0,
+            "route_queue": "sla_log"
+          }
+        }
+      }
+    },
+    {
+      "name": "grok-high-effort-api",
+      "provider": "replay",
+      "model_id": "grok-3-reasoning",
+      "base_url": "https://api.grok.com/v1",
+      "api_key_env": "GROK_API_KEY",
+      "input_cost_per_1m_usd": 3,
+      "output_cost_per_1m_usd": 7.5,
+      "replay_profile": {
+        "base_latency_ms": 1380,
+        "latency_jitter_ms": 130,
+        "base_prompt_tokens": 420,
+        "base_completion_tokens": 135,
+        "responses": {
+          "inv-001": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 300,
+            "invoice_id": "INV-88412"
+          },
+          "inv-002": {
+            "action": "auto_approve",
+            "route_queue": "ap_settlement",
+            "variance_gbp": 12.5,
+            "invoice_id": "INV-88419"
+          },
+          "inv-003": {
+            "action": "hold_dispute",
+            "route_queue": "ap_disputes",
+            "variance_gbp": 2400,
+            "short_units": 30
+          },
+          "cus-001": {
+            "status": "valid",
+            "hs_code_8": "09012100",
+            "duty_review_required": false
+          },
+          "cus-002": {
+            "status": "mismatch",
+            "suggested_hs_code_8": "03048100",
+            "duty_review_required": true
+          },
+          "cld-001": {
+            "severity": "critical",
+            "quarantine_load": true,
+            "escalate_to": "qa_cold_chain",
+            "excursion_minutes": 52
+          },
+          "cld-002": {
+            "severity": "low",
+            "quarantine_load": false,
+            "escalate_to": "depot_monitor",
+            "excursion_minutes": 11
+          },
+          "cld-003": {
+            "severity": "medium",
+            "quarantine_load": false,
+            "escalate_to": "store_replenishment",
+            "delay_hours": 4
+          },
+          "pck-001": {
+            "resolution": "reserve_replenish",
+            "shortfall_cases": 6,
+            "source_bay": "R02",
+            "allow_substitute": false
+          },
+          "pck-002": {
+            "resolution": "approved_substitute",
+            "substitute_sku": "SKU-TEA-240G-ECO",
+            "source_bay": "C08",
+            "allow_substitute": true
+          },
+          "sla-001": {
+            "breach_status": "confirmed_breach",
+            "claim_eligible": true,
+            "claim_gbp": 180,
+            "route_queue": "carrier_claims"
+          },
+          "sla-002": {
+            "breach_status": "exempt_force_majeure",
+            "claim_eligible": false,
+            "claim_gbp": 0,
+            "route_queue": "sla_log"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "organisation_name": "Thames Valley Retail Logistics Ltd",
+  "synthetic": true,
+  "currency": "GBP",
+  "currency_symbol": "£",
+  "fx_usd_to_currency": 0.79,
+  "monthly_task_volume": 18000,
+  "baseline_fte_hours_per_month": 1450,
+  "loaded_hourly_rate": 34,
+  "baseline_error_rate": 0.045,
+  "avg_rework_cost_per_error": 28,
+  "agent_accuracy": 0.9167,
+  "automation_rate": 0.85,
+  "hitl_review_minutes_per_escalated_task": 3.5,
+  "inference_cost_per_1k_usd": 0.31,
+  "platform_monthly_cost": 1200,
+  "fde_deployment_cost": 32000,
+  "monthly_maintenance_cost": 950,
+  "candidate_name": "grok-fast-api"
+}

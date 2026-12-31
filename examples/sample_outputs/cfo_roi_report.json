@@ -1,0 +1,121 @@
+{
+  "inputs": {
+    "organisation_name": "Thames Valley Retail Logistics Ltd",
+    "currency": "GBP",
+    "currency_symbol": "\u00a3",
+    "fx_usd_to_currency": 0.79,
+    "monthly_task_volume": 18000,
+    "baseline_fte_hours_per_month": 1450.0,
+    "loaded_hourly_rate": 34.0,
+    "baseline_error_rate": 0.045,
+    "avg_rework_cost_per_error": 28.0,
+    "agent_accuracy": 0.916667,
+    "automation_rate": 0.85,
+    "hitl_review_minutes_per_escalated_task": 3.5,
+    "inference_cost_per_1k_usd": 0.30975,
+    "platform_monthly_cost": 1200.0,
+    "fde_deployment_cost": 32000.0,
+    "monthly_maintenance_cost": 950.0,
+    "candidate_name": "grok-fast-api",
+    "synthetic": true
+  },
+  "baseline": {
+    "labour_monthly": 49300.0,
+    "rework_monthly": 22680.0,
+    "total_monthly": 71980.0,
+    "total_annual": 863760.0
+  },
+  "post_deployment": {
+    "manual_labour_monthly": 7395.0,
+    "hitl_labour_monthly": 2528.74,
+    "rework_monthly": 5008.49,
+    "inference_monthly": 3.74,
+    "fixed_ops_monthly": 2150.0,
+    "total_monthly": 17085.98,
+    "total_annual": 205031.73
+  },
+  "summary": {
+    "monthly_net_savings": 54894.02,
+    "gross_annual_savings": 684573.2,
+    "steady_state_annual_net_savings": 658728.27,
+    "year1_net_savings": 626728.27,
+    "total_year1_investment": 57844.93,
+    "payback_months": 0.58,
+    "roi_12m_pct": 1083.46,
+    "break_even_monthly_volume": 679
+  },
+  "sensitivity_matrix": [
+    {
+      "accuracy": 0.8167,
+      "adoption": 0.65,
+      "year1_net_savings": 420141.42,
+      "steady_state_annual_net_savings": 452141.42,
+      "payback_months": 0.85,
+      "roi_12m_pct": 726.46
+    },
+    {
+      "accuracy": 0.8167,
+      "adoption": 0.85,
+      "year1_net_savings": 567200.32,
+      "steady_state_annual_net_savings": 599200.32,
+      "payback_months": 0.64,
+      "roi_12m_pct": 980.55
+    },
+    {
+      "accuracy": 0.8167,
+      "adoption": 0.95,
+      "year1_net_savings": 640729.77,
+      "steady_state_annual_net_savings": 672729.77,
+      "payback_months": 0.57,
+      "roi_12m_pct": 1107.57
+    },
+    {
+      "accuracy": 0.9167,
+      "adoption": 0.65,
+      "year1_net_savings": 465662.8,
+      "steady_state_annual_net_savings": 497662.8,
+      "payback_months": 0.77,
+      "roi_12m_pct": 805.17
+    },
+    {
+      "accuracy": 0.9167,
+      "adoption": 0.85,
+      "year1_net_savings": 626728.27,
+      "steady_state_annual_net_savings": 658728.27,
+      "payback_months": 0.58,
+      "roi_12m_pct": 1083.46
+    },
+    {
+      "accuracy": 0.9167,
+      "adoption": 0.95,
+      "year1_net_savings": 707261.01,
+      "steady_state_annual_net_savings": 739261.01,
+      "payback_months": 0.52,
+      "roi_12m_pct": 1222.57
+    },
+    {
+      "accuracy": 0.9667,
+      "adoption": 0.65,
+      "year1_net_savings": 488446.02,
+      "steady_state_annual_net_savings": 520446.02,
+      "payback_months": 0.74,
+      "roi_12m_pct": 844.56
+    },
+    {
+      "accuracy": 0.9667,
+      "adoption": 0.85,
+      "year1_net_savings": 656521.72,
+      "steady_state_annual_net_savings": 688521.72,
+      "payback_months": 0.56,
+      "roi_12m_pct": 1134.97
+    },
+    {
+      "accuracy": 0.9667,
+      "adoption": 0.95,
+      "year1_net_savings": 740559.57,
+      "steady_state_annual_net_savings": 772559.57,
+      "payback_months": 0.5,
+      "roi_12m_pct": 1280.13
+    }
+  ]
+}
